@@ -9,12 +9,35 @@ def get_user(user_id):
 
         user = response.json()
 
+        if not isinstance(user, dict):
+            print("Unexpected API response format.")
+            return
+
+        address = user["address"]
+
+        full_address = (
+            address["street"] + ", "
+            + address["suite"] + ", "
+            + address["city"] + ", "
+            + address["zipcode"]
+        )
+
+       
+
         print("\n===== USER INFORMATION =====")
+        print("ID:", user["id"])
         print("Name:", user["name"])
         print("Email:", user["email"])
         print("Username:", user["username"])
-        print("City:", user["address"]["city"])
+        print("Phone:", user["phone"])
+        print("Website:", user["website"])
+        # print("City:", user["address"]["city"])
+        # print("Street:", user["address"]["street"])
+        # print("Zip Code:", user["address"]["zipcode"])
+        print("Full Address:", full_address)
+        print("Geo Longitude:", user["address"]["geo"]["lng"])
         print("Company:", user["company"]["name"])
+        print("Company bs:", user["company"]["bs"])
 
     except requests.exceptions.RequestException as error:
         print("API request failed:", error)
