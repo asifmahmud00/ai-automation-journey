@@ -43,6 +43,11 @@ def create_post(title, body):
         response.raise_for_status()
 
         result = response.json()
+
+        if not isinstance(result, dict):
+            print("Unexpected response format.")
+            return
+
         print("Created INFORMATION")
         print("Created ID:", result["id"])
         print("Title:", result["title"])
@@ -102,12 +107,15 @@ def delete_post(post_id):
 
         response.raise_for_status()
 
-        print("Delete request successful!")
-        print("Deleted:", response.json())
+        if response.status_code == 204:
+            print("Delete successful. No response body.")
+
+        else:
+            print("Delete request successful!")
+            print("Response:", response.text)
 
     except requests.exceptions.RequestException as error:
         print("DELETE failed:", error)
-
 
 # Test the functions
 get_post(1)
