@@ -21,6 +21,10 @@ def send_customer(name, issue):
 
         result = response.json()
 
+        if not isinstance(result, dict):
+            print("Unexpected response format.")
+            return
+
         print("\n===== API RESPONSE =====")
         print("Created ID:", result["id"])
         print("Title:", result["title"])
@@ -36,7 +40,9 @@ def send_customer(name, issue):
 name = input("Customer name: ").strip()
 issue = input("Customer issue: ").strip()
 
-if name and issue:
+confirm = input("Send customer data? (yes/no): ").strip().lower()
+
+if confirm == "yes":
     send_customer(name, issue)
 else:
-    print("Name and issue cannot be empty!")
+    print("Request cancelled.")
